@@ -1,4 +1,4 @@
-# Sistem Informasi Klinik
+# Klinik UNABA
 
 Aplikasi MVP klinik dengan frontend React, Vite, dan Tailwind; API Node.js/Express; serta MySQL. Antarmuka dan seluruh teks yang ditampilkan kepada pengguna menggunakan bahasa Indonesia. Folder frontend dan backend dijalankan dari terminal yang terpisah.
 

@@ -65,12 +65,12 @@ function Login({ onLogin, message, setMessage }) {
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-forest-900 via-forest-800 to-forest-700 px-5 py-10">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-[30px] bg-white shadow-2xl md:grid-cols-[.9fr_1.1fr]">
         <div className="hidden flex-col justify-between bg-forest-900 p-10 text-white md:flex">
-          <div className="flex items-center gap-3"><span className="rounded-2xl bg-white/10 p-3"><HeartPulse size={28} /></span><span className="text-xl font-extrabold">Klinik Sehat Sentosa</span></div>
-          <div><p className="mb-3 text-sm font-bold uppercase tracking-[.2em] text-mint">Layanan lebih dekat</p><h1 className="text-4xl font-black leading-tight">Sehat Anda, perhatian kami.</h1><p className="mt-4 text-lg leading-relaxed text-emerald-100">Kelola jadwal, kunjungan, dan layanan klinik dalam satu tempat.</p></div>
-          <p className="text-sm text-emerald-100/70">Pelayanan yang hangat dan terpercaya</p>
+          <div className="flex items-center gap-3"><span className="rounded-2xl bg-white/10 p-3"><HeartPulse size={28} /></span><span className="text-xl font-extrabold">Klinik UNABA</span></div>
+          <div><p className="mb-3 text-sm font-bold uppercase tracking-[.2em] text-orange">Layanan lebih dekat</p><h1 className="text-4xl font-black leading-tight">Sehat Anda, perhatian kami.</h1><p className="mt-4 text-lg leading-relaxed text-blue-100">Kelola jadwal, kunjungan, dan layanan klinik dalam satu tempat.</p></div>
+          <p className="text-sm text-blue-100/70">Pelayanan yang hangat dan terpercaya</p>
         </div>
         <div className="p-7 sm:p-10">
-          <div className="mb-7 flex items-center gap-3 md:hidden"><span className="rounded-xl bg-forest-50 p-2 text-forest-700"><HeartPulse /></span><span className="font-extrabold">Klinik Sehat Sentosa</span></div>
+          <div className="mb-7 flex items-center gap-3 md:hidden"><span className="rounded-xl bg-forest-50 p-2 text-forest-700"><HeartPulse /></span><span className="font-extrabold">Klinik UNABA</span></div>
           <p className="mb-2 text-sm font-bold uppercase tracking-[.17em] text-forest-500">{registering ? 'Pendaftaran pasien' : 'Selamat datang'}</p>
           <h2 className="mb-6 text-3xl font-black text-forest-900">{registering ? 'Buat akun pasien' : 'Masuk ke akun Anda'}</h2>
           <Notice message={message} onClose={() => setMessage('')} />
@@ -206,24 +206,24 @@ function App() {
 
   const filteredVisits = data.visits.filter((visit) => `${visit.nama_pasien} ${visit.no_rm} ${visit.no_registrasi} ${visit.status_kunjungan}`.toLowerCase().includes(search.toLowerCase()));
   return (
-    <div className="min-h-screen bg-[#f4f8f5]">
+    <div className="min-h-screen bg-[#f4f7fb]">
       <aside className={`no-print fixed inset-y-0 left-0 z-30 flex w-[280px] flex-col bg-forest-900 px-5 py-6 text-white transition-transform lg:translate-x-0 ${menuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex items-center justify-between px-2">
-          <div className="flex items-center gap-3"><span className="rounded-2xl bg-white/10 p-3"><HeartPulse size={25} /></span><div><p className="font-extrabold">Klinik Sehat</p><p className="text-xs text-emerald-100/70">Sentosa</p></div></div>
+          <div className="flex items-center gap-3"><span className="rounded-2xl bg-white/10 p-3"><HeartPulse size={25} /></span><div><p className="font-extrabold">Klinik</p><p className="text-xs text-blue-100/70">UNABA</p></div></div>
           <button className="lg:hidden" aria-label="Tutup menu" onClick={() => setMenuOpen(false)}><X /></button>
         </div>
         <div className="my-8 rounded-2xl border border-white/10 bg-white/5 p-4">
-          <p className="text-xs font-bold uppercase tracking-widest text-mint">Ruang kerja</p><p className="mt-1 text-lg font-extrabold">{roleNames[user.role] || user.role}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-orange">Ruang kerja</p><p className="mt-1 text-lg font-extrabold">{roleNames[user.role] || user.role}</p>
         </div>
         <nav className="space-y-2" aria-label="Navigasi utama">
-          {nav.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { setView(id); setMenuOpen(false); }} className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left font-bold transition ${view === id ? 'bg-mint text-forest-900' : 'text-emerald-50 hover:bg-white/10'}`}><Icon size={20} />{label}</button>)}
+          {nav.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => { setView(id); setMenuOpen(false); }} className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left font-bold transition ${view === id ? 'bg-orange text-forest-900' : 'text-blue-50 hover:bg-white/10'}`}><Icon size={20} />{label}</button>)}
         </nav>
-        <div className="mt-auto rounded-2xl bg-white/5 p-4 text-sm leading-relaxed text-emerald-100/80">Data pelayanan Anda ditampilkan sesuai hak akses akun.</div>
+        <div className="mt-auto rounded-2xl bg-white/5 p-4 text-sm leading-relaxed text-blue-100/80">Data pelayanan Anda ditampilkan sesuai hak akses akun.</div>
       </aside>
       {menuOpen && <button className="no-print fixed inset-0 z-20 bg-black/40 lg:hidden" aria-label="Tutup menu" onClick={() => setMenuOpen(false)} />}
       <div className="min-h-screen lg:pl-[280px]">
-        <header className="no-print sticky top-0 z-10 flex min-h-[82px] items-center justify-between border-b border-emerald-900/5 bg-white/90 px-5 backdrop-blur md:px-8">
-          <div className="flex items-center gap-3"><button className="rounded-lg p-2 lg:hidden" aria-label="Buka menu" onClick={() => setMenuOpen(true)}><Menu /></button><div><p className="text-sm font-bold text-forest-500">SISTEM INFORMASI KLINIK</p><h1 className="text-xl font-black text-forest-900 md:text-2xl">{nav.find((item) => item.id === view)?.label || 'Beranda'}</h1></div></div>
+        <header className="no-print sticky top-0 z-10 flex min-h-[82px] items-center justify-between border-b border-blue-900/5 bg-white/90 px-5 backdrop-blur md:px-8">
+          <div className="flex items-center gap-3"><button className="rounded-lg p-2 lg:hidden" aria-label="Buka menu" onClick={() => setMenuOpen(true)}><Menu /></button><div><p className="text-sm font-bold text-forest-500">Klinik UNABA</p><h1 className="text-xl font-black text-forest-900 md:text-2xl">{nav.find((item) => item.id === view)?.label || 'Beranda'}</h1></div></div>
           <div className="flex items-center gap-3"><div className="hidden text-right sm:block"><p className="font-bold text-forest-900">{user.nama}</p><p className="text-sm text-slate-500">{roleNames[user.role]}</p></div><button onClick={signOut} className="btn-secondary !px-3" title="Keluar"><LogOut size={18} /><span className="hidden sm:inline">Keluar</span></button></div>
         </header>
         <main className="mx-auto max-w-[1440px] px-5 py-7 md:px-8">
@@ -238,7 +238,7 @@ function App() {
           {view === 'tagihan' && <Invoices data={data} role={user.role} token={token} selected={selectedInvoice} setSelected={setSelectedInvoice} onPay={(id, body) => mutate(`/invoices/${id}/payments`, 'POST', body, 'Pembayaran berhasil dicatat.')} />}
           {view === 'obat' && <MedicineList medicines={data.medicines} />}
         </main>
-        <footer className="no-print px-8 pb-8 text-center text-sm text-slate-500">Klinik Sehat Sentosa · Melayani dengan sepenuh hati</footer>
+        <footer className="no-print px-8 pb-8 text-center text-sm text-slate-500">Klinik UNABA · Melayani dengan sepenuh hati</footer>
       </div>
     </div>
   );
@@ -249,7 +249,7 @@ function SchedulePage({ schedules, loading }) {
     <div className="mb-5"><h2 className="text-2xl font-black text-forest-900">Jadwal klinik dan dokter</h2><p className="mt-1 text-slate-600">Informasi jam operasional klinik dan hari praktik dokter.</p></div>
     {loading ? <Loading /> : schedules ? <div className="grid items-start gap-6 lg:grid-cols-[.8fr_1.2fr]">
       <article className="rounded-2xl bg-white p-6 shadow-card">
-        <div className="mb-4 flex items-center gap-3"><span className="rounded-xl bg-forest-50 p-3 text-forest-700"><Clock /></span><div><h3 className="text-xl font-black text-forest-900">Jam operasional klinik</h3><p className="text-sm text-slate-500">Klinik Sehat Sentosa</p></div></div>
+        <div className="mb-4 flex items-center gap-3"><span className="rounded-xl bg-forest-50 p-3 text-forest-700"><Clock /></span><div><h3 className="text-xl font-black text-forest-900">Jam operasional klinik</h3><p className="text-sm text-slate-500">Klinik UNABA</p></div></div>
         <p className="font-bold text-slate-600">{schedules.clinic.days.join(', ')}</p>
         <p className="mt-2 text-3xl font-black text-forest-800">{schedules.clinic.opens_at}–{schedules.clinic.closes_at}</p>
       </article>
@@ -274,11 +274,11 @@ function Dashboard({ user, data, onNavigate }) {
   if (['pasien', 'resepsionis', 'kasir', 'admin'].includes(user.role)) cards.push({ title: user.role === 'pasien' ? 'Tagihan Anda' : 'Tagihan belum lunas', value: data.dashboard.tagihan_belum_lunas ?? '—', icon: CreditCard, color: 'bg-rose-50 text-rose-700', action: 'tagihan' });
   return <div className="space-y-7">
     <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-forest-900 to-forest-700 p-7 text-white shadow-card md:p-10">
-      <div className="relative z-[1] max-w-2xl"><p className="mb-2 font-bold text-mint">Halo, {user.nama.split(' ')[0]} 👋</p><h2 className="text-3xl font-black leading-tight md:text-4xl">Semoga hari Anda sehat dan nyaman.</h2><p className="mt-3 max-w-xl text-lg text-emerald-50/85">Semua kebutuhan pelayanan klinik Anda bisa dipantau dengan mudah di sini.</p>
+      <div className="relative z-[1] max-w-2xl"><p className="mb-2 font-bold text-orange">Halo, {user.nama.split(' ')[0]} 👋</p><h2 className="text-3xl font-black leading-tight md:text-4xl">Semoga hari Anda sehat dan nyaman.</h2><p className="mt-3 max-w-xl text-lg text-blue-50/85">Semua kebutuhan pelayanan klinik Anda bisa dipantau dengan mudah di sini.</p>
         {['pasien', 'resepsionis'].includes(user.role) && <button className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-extrabold text-forest-900" onClick={() => onNavigate('booking')}>Buat booking <ArrowRight size={18} /></button>}
       </div><HeartPulse className="absolute -bottom-9 -right-4 hidden text-white/10 md:block" size={230} strokeWidth={1} />
     </section>
-    <div className="grid gap-4 md:grid-cols-3">{cards.map(({ title, value, icon: Icon, color, action }) => <button key={title} onClick={() => onNavigate(action)} className="rounded-2xl border border-emerald-900/5 bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5"><span className={`inline-flex rounded-xl p-3 ${color}`}><Icon size={22} /></span><p className="mt-4 text-slate-500">{title}</p><p className="mt-1 text-3xl font-black text-forest-900">{value}</p></button>)}</div>
+    <div className="grid gap-4 md:grid-cols-3">{cards.map(({ title, value, icon: Icon, color, action }) => <button key={title} onClick={() => onNavigate(action)} className="rounded-2xl border border-blue-900/5 bg-white p-5 text-left shadow-card transition hover:-translate-y-0.5"><span className={`inline-flex rounded-xl p-3 ${color}`}><Icon size={22} /></span><p className="mt-4 text-slate-500">{title}</p><p className="mt-1 text-3xl font-black text-forest-900">{value}</p></button>)}</div>
     <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
       <div className="rounded-2xl bg-white p-6 shadow-card"><div className="mb-5 flex items-center gap-3"><span className="rounded-xl bg-forest-50 p-3 text-forest-700"><ShieldCheck /></span><div><h3 className="text-xl font-extrabold text-forest-900">Pelayanan teratur</h3><p className="text-slate-500">Alur layanan terhubung dari pendaftaran hingga pembayaran.</p></div></div><div className="grid gap-3 sm:grid-cols-2">{[['Booking dan penerimaan', 'Jadwal serta status antrean pasien'], ['Pemeriksaan', 'Triase dan catatan dokter tersimpan'], ['Resep obat', 'Obat dan stok tercatat bersama'], ['Pembayaran', 'Rincian tagihan dan bukti transaksi']].map(([title, text]) => <div key={title} className="rounded-xl bg-forest-50/70 p-4"><p className="font-extrabold text-forest-900">{title}</p><p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p></div>)}</div></div>
       <div className="rounded-2xl bg-white p-6 shadow-card"><div className="mb-4 flex items-center gap-3"><span className="rounded-xl bg-amber-50 p-3 text-amber-700"><BadgeCheck /></span><h3 className="text-xl font-extrabold text-forest-900">Peran Anda</h3></div><p className="text-2xl font-black text-forest-700">{roleNames[user.role]}</p><p className="mt-2 leading-relaxed text-slate-600">{user.role === 'pasien' ? `Nomor rekam medis: ${user.no_rm || 'tersedia setelah pendaftaran'}. Anda dapat mengatur booking dan melihat tagihan.` : 'Gunakan menu di samping untuk mengakses alur pelayanan sesuai tanggung jawab Anda.'}</p></div>
@@ -383,7 +383,7 @@ function Invoices({ data, role, token, selected, setSelected, onPay }) {
   return <section><div className="mb-5"><h2 className="text-2xl font-black text-forest-900">Tagihan dan pembayaran</h2><p className="text-slate-600">Rincian biaya pemeriksaan dan obat pasien.</p></div>
     <div className="grid gap-4 lg:grid-cols-2">{data.invoices.map((invoice) => <article key={invoice.id_invoice} className="rounded-2xl bg-white p-5 shadow-card"><div className="flex items-start justify-between gap-3"><div><p className="text-lg font-black text-forest-900">{invoice.nama_pasien}</p><p className="text-sm text-slate-500">{invoice.no_rm} · {invoice.no_registrasi}</p></div><Status value={invoice.status} /></div><div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4"><div><p className="text-sm text-slate-500">Total tagihan</p><p className="text-xl font-black text-forest-800">{currency.format(invoice.total)}</p><p className="mt-1 text-xs text-slate-500">Dibayar {currency.format(invoice.sudah_dibayar)}</p></div><Button variant="secondary" onClick={() => open(invoice.id_invoice)}>Rincian</Button></div></article>)}{!data.invoices.length && <Empty title="Belum ada tagihan" text="Tagihan akan muncul setelah pemeriksaan dokter selesai." />}</div>
     {selected && <div className="fixed inset-0 z-40 flex items-center justify-center overflow-y-auto bg-forest-900/50 p-4" role="dialog" aria-modal="true" aria-label="Rincian tagihan"><div className="print-card my-4 w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl">
-      <div className="mb-5 flex items-start justify-between"><div><p className="text-sm font-bold uppercase tracking-widest text-forest-500">Klinik Sehat Sentosa</p><h3 className="mt-1 text-2xl font-black text-forest-900">Rincian tagihan</h3><p className="text-slate-600">{selected.nama_pasien} · {selected.no_rm} · {selected.no_registrasi}</p></div><button className="no-print rounded-lg p-2 hover:bg-slate-100" aria-label="Tutup rincian" onClick={() => setSelected(null)}><X /></button></div>
+      <div className="mb-5 flex items-start justify-between"><div><p className="text-sm font-bold uppercase tracking-widest text-forest-500">Klinik UNABA</p><h3 className="mt-1 text-2xl font-black text-forest-900">Rincian tagihan</h3><p className="text-slate-600">{selected.nama_pasien} · {selected.no_rm} · {selected.no_registrasi}</p></div><button className="no-print rounded-lg p-2 hover:bg-slate-100" aria-label="Tutup rincian" onClick={() => setSelected(null)}><X /></button></div>
       <div className="divide-y divide-slate-100 border-y border-slate-100">{selected.items?.map((item) => <div className="flex justify-between gap-3 py-3" key={item.id_item}><div><p className="font-bold">{item.deskripsi}</p><p className="text-sm text-slate-500">{item.jumlah} × {currency.format(item.harga_satuan)}</p></div><p className="font-bold">{currency.format(item.jumlah * item.harga_satuan)}</p></div>)}</div>
       <div className="flex justify-between py-4 text-xl font-black text-forest-900"><span>Total</span><span>{currency.format(selected.total)}</span></div>
       {selected.payments?.length > 0 && <div className="mb-4 rounded-xl bg-forest-50 p-4"><p className="mb-2 font-extrabold">Riwayat pembayaran</p>{selected.payments.map((payment, index) => <p key={index} className="text-sm">{displayDate(payment.dibayar_pada)} · {payment.metode} · {currency.format(payment.nominal)}</p>)}</div>}
@@ -404,7 +404,7 @@ function Status({ value }) {
 }
 
 function Empty({ title, text }) {
-  return <div className="rounded-2xl border border-dashed border-emerald-900/20 bg-white px-6 py-10 text-center"><div className="mx-auto mb-3 inline-flex rounded-2xl bg-forest-50 p-3 text-forest-700"><ClipboardList /></div><p className="font-extrabold text-forest-900">{title}</p><p className="mt-1 text-slate-500">{text}</p></div>;
+  return <div className="rounded-2xl border border-dashed border-blue-900/20 bg-white px-6 py-10 text-center"><div className="mx-auto mb-3 inline-flex rounded-2xl bg-forest-50 p-3 text-forest-700"><ClipboardList /></div><p className="font-extrabold text-forest-900">{title}</p><p className="mt-1 text-slate-500">{text}</p></div>;
 }
 
 function Loading() {

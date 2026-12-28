@@ -62,7 +62,7 @@ function tokenFor(user) {
   );
 }
 
-app.get('/api/health', (_req, res) => res.json({ status: 'ok', aplikasi: 'Sistem Informasi Klinik' }));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok', aplikasi: 'Klinik UNABA' }));
 
 app.post('/api/auth/login', asyncRoute(async (req, res) => {
   requireFields(req.body, ['email', 'password']);
